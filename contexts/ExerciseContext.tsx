@@ -14,6 +14,7 @@ interface ExerciseContextType {
   addExercise: (exercise: Omit<Exercise, 'id' | 'completed'>) => void;
   toggleComplete: (id: string) => void;
   getExercise: (id: string) => Exercise | undefined;
+  deleteExcersice: (id: string) => void;
 }
 
 const ExerciseContext = createContext<ExerciseContextType | undefined>(undefined);
@@ -25,21 +26,21 @@ const defaultExercises: Exercise[] = [
     id: '1',
     name: 'Push-ups',
     description: 'Classic upper body exercise. Keep your body straight and lower yourself until your chest nearly touches the floor.',
-    imageUri: 'https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?w=800&q=80',
+    imageUri: 'https://media.istockphoto.com/id/1168751147/photo/young-strong-sweaty-focused-fit-muscular-man-with-big-muscles-performing-push-ups-with-one.webp?a=1&b=1&s=612x612&w=0&k=20&c=T_9cz3ijtUdLNg1Z1q9tqGFeTFC3bNEUAspfzNhC5I8=',
     completed: false,
   },
   {
     id: '2',
     name: 'Squats',
     description: 'Lower body strength exercise. Stand with feet shoulder-width apart and lower your body as if sitting back into a chair.',
-    imageUri: 'https://images.unsplash.com/photo-1574680096145-d05b474e2155?w=800&q=80',
+    imageUri: 'https://media.istockphoto.com/id/614107160/photo/leg-day-at-the-gym.jpg?s=612x612&w=0&k=20&c=fWU8AYwYIWAFoxK2P_EmT4aPl6wLwKHOf5uXYgs0VZY=',
     completed: false,
   },
   {
     id: '3',
     name: 'Plank',
     description: 'Core strengthening exercise. Hold your body in a straight line, supported by your forearms and toes.',
-    imageUri: 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=800&q=80',
+    imageUri: 'https://media.istockphoto.com/id/1367331121/photo/athletic-man-doing-pushups-exercise-at-dark-gym.webp?a=1&b=1&s=612x612&w=0&k=20&c=SrBx5-TervT5GA6DFv4hSSu8-lmv6x8hWfth6-MX33Y=',
     completed: false,
   },
   {
@@ -98,13 +99,18 @@ export function ExerciseProvider({ children }: { children: React.ReactNode }) {
     );
     saveExercises(updated);
   };
+  const deleteExcersice = (id: string) => {
+    const updated = exercises.filter(ex => ex.id!=id);
+    
+    saveExercises(updated);
+  };
 
   const getExercise = (id: string) => {
     return exercises.find(ex => ex.id === id);
   };
 
   return (
-    <ExerciseContext.Provider value={{ exercises, addExercise, toggleComplete, getExercise }}>
+    <ExerciseContext.Provider value={{ exercises, addExercise, toggleComplete, getExercise ,deleteExcersice}}>
       {children}
     </ExerciseContext.Provider>
   );

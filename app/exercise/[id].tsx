@@ -1,15 +1,20 @@
-import React from 'react';
-import { View, Text, Image, Pressable, ScrollView } from 'react-native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
-import { ArrowLeft, Check, Circle } from 'lucide-react-native';
-import { useExercises } from '@/contexts/ExerciseContext';
-import { SafeAreaView } from 'react-native-safe-area-context';
+import React, { useState } from "react";
+import { View, Text, Image, Pressable, ScrollView } from "react-native";
+import { useLocalSearchParams, useRouter } from "expo-router";
+import {
+  ArrowLeft,
+  Check,
+  Circle,
+  EllipsisVertical,
+} from "lucide-react-native";
+import { useExercises } from "@/contexts/ExerciseContext";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function ExerciseDetailScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
   const router = useRouter();
-  const { getExercise, toggleComplete } = useExercises();
-
+  const { getExercise, toggleComplete, deleteExcersice } = useExercises();
+  const [showDeleteBtn, setshowDeleteBtn] = useState(false);
   const exercise = getExercise(id as string);
 
   if (!exercise) {
@@ -37,6 +42,26 @@ export default function ExerciseDetailScreen() {
           >
             <ArrowLeft size={24} color="#000" />
           </Pressable>
+          <Pressable
+            onPress={()=>setshowDeleteBtn(!showDeleteBtn)}
+            className="absolute top-4 right-4 bg-white/90 rounded-full p-3 shadow-lg active:opacity-70"
+          >
+            <EllipsisVertical size={24} color="#000" />
+          </Pressable>
+
+          {showDeleteBtn && (
+            <View className=" p-6 mb-6 absolute top-16 right-4">
+              <Pressable
+                onPress={() => {
+                  deleteExcersice(exercise.id);
+                  router.back();
+                }}
+                className="absolute top-[0.6rem] right-4 rounded-md bg-white/90  p-3 shadow-lg active:opacity-70"
+              >
+                <Text style={{'color':'red'}}>Delete Excercise</Text>
+              </Pressable>
+            </View>
+          )}
         </View>
 
         <View className="px-6 py-8">
@@ -60,7 +85,7 @@ export default function ExerciseDetailScreen() {
           <Pressable
             onPress={() => toggleComplete(exercise.id)}
             className={`rounded-2xl py-5 px-6 flex-row items-center justify-center shadow-lg active:opacity-80 ${
-              exercise.completed ? 'bg-gray-200' : 'bg-purple-600'
+              exercise.completed ? "bg-gray-200" : "bg-purple-600"
             }`}
           >
             {exercise.completed ? (

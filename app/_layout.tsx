@@ -11,7 +11,7 @@ import "react-native-reanimated";
 import "../global.css";
 import { ExerciseProvider } from "@/contexts/ExerciseContext";
 
-// Prevent the splash screen from auto-hiding before asset loading is complete.
+
 SplashScreen.preventAutoHideAsync();
 
 export default function RootLayout() {
@@ -34,7 +34,7 @@ export default function RootLayout() {
       <ThemeProvider value={DefaultTheme}>
         <Stack
           screenOptions={({ route }) => ({
-            headerShown: !route.name.startsWith("tempobook"),
+            headerShown: true,
           })}
         >
           <Stack.Screen name="index" options={{ headerShown: false }} />

@@ -9,6 +9,7 @@ interface ExerciseCardProps {
 }
 
 export default function ExerciseCard({ exercise, onPress }: ExerciseCardProps) {
+  
   return (
     <Pressable
       onPress={onPress}
